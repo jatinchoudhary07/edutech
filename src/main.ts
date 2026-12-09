@@ -74,20 +74,19 @@ function initGlassNav(): void {
     bar.style.setProperty('--panel-h', `${panel?.offsetHeight ?? 0}px`);
   };
   items.forEach((item) => {
-    item.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse') setOpen(item);
-    });
-    item.addEventListener('focusin', () => setOpen(item));
     item.addEventListener('click', (e) => {
       if ((e.target as Element).closest('.dropdown-menu a')) {
         (document.activeElement as HTMLElement | null)?.blur();
         setOpen(null);
       } else {
-        setOpen(item);
+        const isAlreadyOpen = item.classList.contains('is-open');
+        setOpen(isAlreadyOpen ? null : item);
       }
     });
   });
-  bar.addEventListener('pointerleave', () => setOpen(null));
+  document.addEventListener('click', (e) => {
+    if (!bar.contains(e.target as Node)) setOpen(null);
+  });
   bar.addEventListener('focusout', (e) => {
     if (!bar.contains(e.relatedTarget as Node | null)) setOpen(null);
   });
@@ -95,18 +94,8 @@ function initGlassNav(): void {
     if (e.key === 'Escape') setOpen(null);
   });
 
-  // Slide away when scrolling down, come back when scrolling up.
-  let lastY = window.scrollY;
-  const updateVisibility = (): void => {
-    const y = Math.max(0, window.scrollY);
-    if (Math.abs(y - lastY) < 6) return; // ignore tiny jitters
-    const drawerOpen = qs<HTMLElement>('#mobileDrawer')?.hidden === false;
-    header.classList.toggle('is-hidden', y > lastY && y > 40 && !drawerOpen);
-    if (header.classList.contains('is-hidden')) setOpen(null);
-    lastY = y;
-  };
-  window.addEventListener('scroll', updateVisibility, { passive: true });
-  header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+  // Keep navbar fixed at the top regardless of scroll direction.
+  header.classList.remove('is-hidden');
 
   // White text over dark sections, dark text over light ones.
   const darkSections = qsa<HTMLElement>('.achievements, .closing-cta, .site-footer');
@@ -812,9 +801,12 @@ function renderDestinations(): void {
   `
   ).join('');
 
-  qsa<HTMLButtonElement>('[data-dest-country]', grid).forEach((btn) => {
-    btn.addEventListener('click', () => {
-      selectCountry(btn.dataset.destCountry as CountryName);
+  qsa<HTMLElement>('.dest-card', grid).forEach((card) => {
+    const btn = qs<HTMLButtonElement>('[data-dest-country]', card);
+    const country = btn?.dataset.destCountry as CountryName | undefined;
+    if (!country) return;
+    card.addEventListener('click', () => {
+      selectCountry(country);
       qs<HTMLElement>('#universities')?.scrollIntoView({ behavior: 'smooth' });
     });
   });

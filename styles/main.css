@@ -200,7 +200,7 @@ button {
 /* Floating navbar: sits over the hero, then stays pinned while scrolling. */
 .site-header {
   --header-gap: 10px;
-  --header-h: 68px;
+  --header-h: 56px;
   position: sticky;
   top: 0;
   z-index: 90;
@@ -953,6 +953,8 @@ button {
 }
 
 .destinations__filters {
+  position: relative;
+  z-index: 10;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -1007,11 +1009,12 @@ button {
   position: relative;
   height: clamp(168px, calc((100vh - 374px) / 2), 232px);
   height: clamp(168px, calc((100svh - 374px) / 2), 232px);
-  overflow: hidden;
+  overflow: visible;
   border-radius: 22px;
   background: #dfe6f5;
   box-shadow: 0 16px 32px -20px rgba(30, 45, 100, 0.4);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 }
 
 .dest-card[hidden] {
@@ -1019,7 +1022,7 @@ button {
 }
 
 .dest-card:hover {
-  transform: translateY(-4px);
+  z-index: 5;
   box-shadow: 0 24px 40px -20px rgba(30, 45, 100, 0.45);
 }
 
@@ -1027,23 +1030,38 @@ button {
   position: absolute;
   top: 0;
   left: 0;
+  z-index: 1;
   width: 100%;
-  height: calc(100% - 56px);
+  height: calc(100% - 34px);
   object-fit: cover;
+  border-radius: 22px 22px 12px 12px;
+  transform-origin: center bottom;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease;
+}
+
+.dest-card:hover .dest-card__photo {
+  transform: translateY(-28px) scale(1.03);
+  box-shadow: 0 22px 36px -14px rgba(11, 22, 56, 0.48);
 }
 
 .dest-card__count {
   position: absolute;
   top: 12px;
   right: 12px;
+  z-index: 3;
   padding: 5px 13px;
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.78);
   -webkit-backdrop-filter: blur(12px) saturate(160%);
   backdrop-filter: blur(12px) saturate(160%);
   font-size: 0.74rem;
   font-weight: 600;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dest-card:hover .dest-card__count {
+  transform: translateY(-28px);
 }
 
 .dest-card__panel {
@@ -1051,13 +1069,15 @@ button {
   right: 0;
   bottom: 0;
   left: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 14px;
   height: 78px;
   padding: 0 18px 0 22px;
+  border-radius: 0 0 22px 22px;
   border-top: 1px solid rgba(255, 255, 255, 0.85);
-  background: rgba(250, 250, 253, 0.86);
+  background: rgba(250, 250, 253, 0.88);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   backdrop-filter: blur(20px) saturate(180%);
 }
@@ -1104,13 +1124,6 @@ button {
   color: var(--ink);
   box-shadow: 0 6px 16px -8px rgba(30, 45, 100, 0.4);
   cursor: pointer;
-}
-
-/* The whole card opens the country. */
-.dest-card__go::after {
-  content: '';
-  position: absolute;
-  inset: -200px 0 0;
 }
 
 .dest-card__go svg {
@@ -2948,42 +2961,42 @@ button {
 
 /* ---------- Liquid glass navbar ---------- */
 
-/* Default state: over a dark section. Near-clear glass, white text. */
+/* Default state: over a dark section. Translucent liquid glass, white text. */
 .site-header {
   --ink: #ffffff;
-  --glass: rgba(0, 0, 0, 0.1);
-  --glass-open: rgba(8, 14, 48, 0.55);
+  --glass: rgba(15, 23, 56, 0.24);
+  --glass-open: rgba(10, 18, 48, 0.68);
   --halo: 0 1px 1.5px rgba(0, 0, 0, 0.42), 0 0 2px rgba(0, 0, 0, 0.22), 0 0 12px rgba(0, 0, 0, 0.24);
-  --rim: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, transparent 16%, transparent 84%, rgba(255, 255, 255, 0.4) 100%);
-  --depth: inset 0 0 12px rgba(255, 255, 255, 0.14), inset 0 -8px 14px -10px rgba(0, 0, 0, 0.18),
-    0 8px 24px -8px rgba(0, 0, 0, 0.2), 0 2px 6px rgba(0, 0, 0, 0.06);
-  --divider: rgba(255, 255, 255, 0.16);
-  --hover: rgba(255, 255, 255, 0.14);
-  --blur: 4px;
+  --rim: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.16) 24%, rgba(255, 255, 255, 0.12) 76%, rgba(255, 255, 255, 0.55) 100%);
+  --depth: inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -8px 16px -10px rgba(0, 0, 0, 0.2),
+    0 12px 32px -10px rgba(0, 0, 0, 0.26), 0 2px 8px rgba(0, 0, 0, 0.08);
+  --divider: rgba(255, 255, 255, 0.18);
+  --hover: rgba(255, 255, 255, 0.16);
+  --blur: 18px;
   color: var(--ink);
   text-shadow: var(--halo);
 }
 
-/* Over a light section: light tint, dark text. */
+/* Over a light section: translucent frosted glass, dark text. */
 .site-header.on-light {
   --ink: #0b1e36;
-  --glass: rgba(255, 255, 255, 0.3);
-  --glass-open: rgba(255, 255, 255, 0.62);
+  --glass: rgba(255, 255, 255, 0.44);
+  --glass-open: rgba(255, 255, 255, 0.72);
   --halo: none;
-  --rim: linear-gradient(135deg, #fff 0%, transparent 18%, transparent 82%, rgba(255, 255, 255, 0.8) 100%);
-  --depth: 0 0 0 0.5px rgba(11, 30, 54, 0.06), inset 0 0 12px rgba(255, 255, 255, 0.45),
-    inset 0 -8px 14px -10px rgba(11, 30, 54, 0.12), 0 10px 30px -8px rgba(11, 30, 54, 0.16), 0 2px 6px rgba(11, 30, 54, 0.05);
+  --rim: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.35) 24%, rgba(255, 255, 255, 0.35) 76%, rgba(255, 255, 255, 0.88) 100%);
+  --depth: 0 0 0 0.5px rgba(11, 30, 54, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.75),
+    inset 0 -8px 16px -10px rgba(11, 30, 54, 0.1), 0 14px 36px -10px rgba(11, 30, 54, 0.18), 0 2px 8px rgba(11, 30, 54, 0.06);
   --divider: rgba(11, 30, 54, 0.1);
-  --hover: rgba(255, 255, 255, 0.6);
-  --blur: 10px;
+  --hover: rgba(255, 255, 255, 0.68);
+  --blur: 22px;
 }
 
 /* One sheet of glass behind the bar. It grows by --panel-h when a menu opens. */
 .nav-glass,
 .mobile-drawer {
   background: var(--glass);
-  -webkit-backdrop-filter: blur(var(--blur)) saturate(120%) brightness(104%);
-  backdrop-filter: blur(var(--blur)) saturate(120%) brightness(104%);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(190%) brightness(105%);
+  backdrop-filter: blur(var(--blur)) saturate(190%) brightness(105%);
   box-shadow: var(--depth);
 }
 
@@ -3000,7 +3013,7 @@ button {
 }
 
 .header__inner.menu-open .nav-glass {
-  --blur: 14px;
+  --blur: 26px;
   background: var(--glass-open);
 }
 
@@ -3044,8 +3057,8 @@ button {
 /* Logo file is unchanged. It has a white background, so it sits on a white chip
    over dark glass and blends into the glass over light sections. */
 .site-header .brand__logo-img {
-  height: 46px;
-  padding: 3px 10px;
+  height: 50px;
+  padding: 0;
   border-radius: 999px;
   background: #ffffff;
 }
@@ -3062,8 +3075,14 @@ button {
 
 /* The list must fill the full bar height so its items can centre vertically. */
 @media (min-width: 981px) {
+  .site-header .container {
+    width: min(880px, 92%);
+  }
+
   .site-header .main-nav {
     display: flex;
+    margin-left: 32px;
+    margin-right: auto;
   }
 }
 
@@ -3140,6 +3159,15 @@ button {
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--ink);
+}
+
+.site-header .dropdown-menu .flag-img {
+  width: 22px;
+  height: 15px;
+  flex: none;
+  border-radius: 3px;
+  object-fit: cover;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
 }
 
 .site-header .dropdown-menu a:hover,
@@ -4678,5 +4706,143 @@ button {
   .glass-card--stat {
     left: 10px;
     bottom: 20px;
+  }
+}
+
+/* ---------- Intro Logo Splash & Navbar Flight ---------- */
+body.is-intro .site-header,
+body.is-intro main,
+body.is-intro .floating-dock {
+  opacity: 0;
+}
+
+body.is-intro main {
+  transform: translateY(10px);
+}
+
+body.is-intro-reveal .site-header,
+body.is-intro-reveal main,
+body.is-intro-reveal .floating-dock {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.is-intro-logo-hidden .brand__logo-img {
+  opacity: 0;
+}
+
+.intro-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  pointer-events: all;
+}
+
+.intro-splash.is-leaving {
+  pointer-events: none;
+}
+
+.intro-splash__backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(255, 255, 255, 0.98) 0%, #f4f7fc 65%, #eaf0fb 100%);
+  transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-splash.is-leaving .intro-splash__backdrop {
+  opacity: 0;
+}
+
+.intro-splash__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.intro-splash__halo {
+  position: absolute;
+  width: clamp(220px, 30vw, 320px);
+  height: clamp(220px, 30vw, 320px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(37, 99, 235, 0.14) 0%,
+    rgba(70, 138, 126, 0.09) 44%,
+    rgba(255, 255, 255, 0) 72%
+  );
+  animation: intro-halo-pulse 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: opacity 0.42s ease, transform 0.5s ease;
+}
+
+.intro-splash.is-leaving .intro-splash__halo {
+  opacity: 0;
+  transform: scale(1.25);
+}
+
+.intro-splash__logo {
+  position: relative;
+  z-index: 2;
+  width: clamp(160px, 24vw, 224px);
+  height: auto;
+  object-fit: contain;
+  will-change: transform, opacity, filter;
+  animation: intro-logo-in 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.intro-splash.is-flying .intro-splash__logo {
+  animation: none;
+  opacity: 1;
+  filter: none;
+  transition: transform 0.74s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes intro-logo-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+    filter: blur(8px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes intro-halo-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+
+  55% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+
+  100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-splash {
+    display: none;
+  }
+
+  body.is-intro .site-header,
+  body.is-intro main,
+  body.is-intro .floating-dock,
+  body.is-intro-logo-hidden .brand__logo-img {
+    opacity: 1;
+    transform: none;
   }
 }
