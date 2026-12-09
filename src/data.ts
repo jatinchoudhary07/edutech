@@ -70,10 +70,19 @@ export interface FaqItem {
   answer: string;
 }
 
+const FLAGS = {
+  ru: new URL('../assets/flags/ru.svg', import.meta.url).href,
+  kg: new URL('../assets/flags/kg.svg', import.meta.url).href,
+  kz: new URL('../assets/flags/kz.svg', import.meta.url).href,
+  ge: new URL('../assets/flags/ge.svg', import.meta.url).href,
+  uz: new URL('../assets/flags/uz.svg', import.meta.url).href,
+  np: new URL('../assets/flags/np.svg', import.meta.url).href
+} as const;
+
 export const COUNTRIES: CountryInfo[] = [
   {
     name: 'Russia',
-    flag: './assets/flags/ru.svg',
+    flag: FLAGS.ru,
     universityCount: 10,
     summary: 'Study MBBS with structured medical education and global recognition.',
     image: new URL('../assets/destinations/russia.webp', import.meta.url).href,
@@ -81,7 +90,7 @@ export const COUNTRIES: CountryInfo[] = [
   },
   {
     name: 'Kyrgyzstan',
-    flag: './assets/flags/kg.svg',
+    flag: FLAGS.kg,
     universityCount: 5,
     summary: 'English-medium options, Indian mess facilities, and low living costs.',
     image: new URL('../assets/destinations/kyrgyzstan.webp', import.meta.url).href,
@@ -89,7 +98,7 @@ export const COUNTRIES: CountryInfo[] = [
   },
   {
     name: 'Kazakhstan',
-    flag: './assets/flags/kz.svg',
+    flag: FLAGS.kz,
     universityCount: 6,
     summary: 'Modern medical universities, clinical exposure, and safe campuses.',
     image: new URL('../assets/destinations/kazakhstan.webp', import.meta.url).href,
@@ -97,7 +106,7 @@ export const COUNTRIES: CountryInfo[] = [
   },
   {
     name: 'Georgia',
-    flag: './assets/flags/ge.svg',
+    flag: FLAGS.ge,
     universityCount: 4,
     summary: 'European-standard programs, English-medium education, and modern labs.',
     image: new URL('../assets/destinations/georgia.webp', import.meta.url).href,
@@ -105,7 +114,7 @@ export const COUNTRIES: CountryInfo[] = [
   },
   {
     name: 'Uzbekistan',
-    flag: './assets/flags/uz.svg',
+    flag: FLAGS.uz,
     universityCount: 5,
     summary: 'Structured clinical training, Indian food, and supportive hostels.',
     image: new URL('../assets/destinations/uzbekistan.webp', import.meta.url).href,
@@ -113,7 +122,7 @@ export const COUNTRIES: CountryInfo[] = [
   },
   {
     name: 'Nepal',
-    flag: './assets/flags/np.svg',
+    flag: FLAGS.np,
     universityCount: 5,
     summary: 'Cultural familiarity, Indian-pattern curriculum, and strong FMGE pass rates.',
     image: new URL('../assets/destinations/nepal.webp', import.meta.url).href,
@@ -127,182 +136,182 @@ export const UNIVERSITIES: University[] = [
     name: 'Lomonosov Moscow State University',
     city: 'Moscow, Russia',
     country: 'Russia',
-    flag: './assets/flags/ru.svg',
+    flag: FLAGS.ru,
     estYear: 1755,
     medium: 'ENGLISH / RUSSIAN',
     annualFee: '$5,500 / yr',
     duration: '6 Years (incl. Internship)',
     highlights: ['NMC & WHO Listed', 'Top Global Ranking', 'Dedicated Indian Mess'],
     bannerGradient: 'linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%)',
-    image: './assets/universities/lomonosov.jpg'
+    image: new URL('../assets/universities/lomonosov.jpg', import.meta.url).href
   },
   {
     id: 'rudn',
     name: 'RUDN University',
     city: 'Moscow, Russia',
     country: 'Russia',
-    flag: './assets/flags/ru.svg',
+    flag: FLAGS.ru,
     estYear: 1960,
     medium: 'ENGLISH',
     annualFee: '$6,200 / yr',
     duration: '6 Years (incl. Internship)',
     highlights: ['NMC Approved', 'Multicultural Campus', 'FMGE Coaching Included'],
     bannerGradient: 'linear-gradient(135deg, #0f766e 0%, #14b8a6 100%)',
-    image: './assets/universities/rudn.jpg'
+    image: new URL('../assets/universities/rudn.jpg', import.meta.url).href
   },
   {
     id: 'kazan',
     name: 'Kazan State Medical University',
     city: 'Kazan, Russia',
     country: 'Russia',
-    flag: './assets/flags/ru.svg',
+    flag: FLAGS.ru,
     estYear: 1814,
     medium: 'ENGLISH',
     annualFee: '$5,200 / yr',
     duration: '6 Years (incl. Internship)',
     highlights: ['200+ Years Legacy', 'High FMGE Pass Rate', 'Safe Separate Hostels'],
     bannerGradient: 'linear-gradient(135deg, #1d4ed8 0%, #6366f1 100%)',
-    image: './assets/universities/kazan.jpg'
+    image: new URL('../assets/universities/kazan.jpg', import.meta.url).href
   },
   {
     id: 'sechenov',
     name: 'I.M. Sechenov First Moscow State Medical University',
     city: 'Moscow, Russia',
     country: 'Russia',
-    flag: './assets/flags/ru.svg',
+    flag: FLAGS.ru,
     estYear: 1758,
     medium: 'ENGLISH',
     annualFee: '$7,500 / yr',
     duration: '6 Years (incl. Internship)',
     highlights: ['Premier Medical Institute', 'WHO & NMC Listed', 'Modern Simulation Labs'],
     bannerGradient: 'linear-gradient(135deg, #312e81 0%, #4f46e5 100%)',
-    image: './assets/universities/sechenov.jpg'
+    image: new URL('../assets/universities/sechenov.jpg', import.meta.url).href
   },
   {
     id: 'orenburg',
     name: 'Orenburg State Medical University',
     city: 'Orenburg, Russia',
     country: 'Russia',
-    flag: './assets/flags/ru.svg',
+    flag: FLAGS.ru,
     estYear: 1944,
     medium: 'ENGLISH',
     annualFee: '$4,200 / yr',
     duration: '6 Years (incl. Internship)',
     highlights: ['Budget-Friendly Fees', 'Large Indian Community', 'NMC Compliant'],
     bannerGradient: 'linear-gradient(135deg, #0369a1 0%, #0ea5e9 100%)',
-    image: './assets/universities/orenburg.jpg'
+    image: new URL('../assets/universities/orenburg.jpg', import.meta.url).href
   },
   {
     id: 'kursk',
     name: 'Kursk State Medical University',
     city: 'Kursk, Russia',
     country: 'Russia',
-    flag: './assets/flags/ru.svg',
+    flag: FLAGS.ru,
     estYear: 1935,
     medium: 'ENGLISH',
     annualFee: '$4,900 / yr',
     duration: '6 Years (incl. Internship)',
     highlights: ['100% English Medium', 'Clinical Rotations', 'On-Campus Hostel'],
     bannerGradient: 'linear-gradient(135deg, #1e40af 0%, #2563eb 100%)',
-    image: './assets/universities/kursk.jpg'
+    image: new URL('../assets/universities/kursk.jpg', import.meta.url).href
   },
   {
     id: 'knu',
     name: 'Kyrgyz National University',
     city: 'Bishkek, Kyrgyzstan',
     country: 'Kyrgyzstan',
-    flag: './assets/flags/kg.svg',
+    flag: FLAGS.kg,
     estYear: 1925,
     medium: 'ENGLISH',
     annualFee: '$3,500 / yr',
     duration: '5+1 Years',
     highlights: ['Exclusive KMC Partner', 'Indian Mess & Wardens', 'NMC & WHO Listed'],
     bannerGradient: 'linear-gradient(135deg, #b91c1c 0%, #ef4444 100%)',
-    image: './assets/universities/knu.jpg'
+    image: new URL('../assets/universities/knu.jpg', import.meta.url).href
   },
   {
     id: 'osh',
     name: 'Osh State University',
     city: 'Osh, Kyrgyzstan',
     country: 'Kyrgyzstan',
-    flag: './assets/flags/kg.svg',
+    flag: FLAGS.kg,
     estYear: 1951,
     medium: 'ENGLISH',
     annualFee: '$3,300 / yr',
     duration: '5+1 Years',
     highlights: ['Affordable Tuition', 'Early Clinical Exposure', 'NMC Recognised'],
     bannerGradient: 'linear-gradient(135deg, #991b1b 0%, #dc2626 100%)',
-    image: './assets/universities/osh.jpg'
+    image: new URL('../assets/universities/osh.jpg', import.meta.url).href
   },
   {
     id: 'kaznmu',
     name: 'Asfendiyarov Kazakh National Medical University',
     city: 'Almaty, Kazakhstan',
     country: 'Kazakhstan',
-    flag: './assets/flags/kz.svg',
+    flag: FLAGS.kz,
     estYear: 1930,
     medium: 'ENGLISH',
     annualFee: '$4,300 / yr',
     duration: '5+1 Years',
     highlights: ['Top Ranked in Kazakhstan', 'NMC & WHO Approved', 'Indian Food Available'],
     bannerGradient: 'linear-gradient(135deg, #0284c7 0%, #06b6d4 100%)',
-    image: './assets/universities/kaznmu.jpg'
+    image: new URL('../assets/universities/kaznmu.jpg', import.meta.url).href
   },
   {
     id: 'astana',
     name: 'Astana Medical University',
     city: 'Astana, Kazakhstan',
     country: 'Kazakhstan',
-    flag: './assets/flags/kz.svg',
+    flag: FLAGS.kz,
     estYear: 1964,
     medium: 'ENGLISH',
     annualFee: '$4,100 / yr',
     duration: '5+1 Years',
     highlights: ['Capital City Campus', 'Modern Teaching Hospitals', 'Safe Hostels'],
     bannerGradient: 'linear-gradient(135deg, #0369a1 0%, #38bdf8 100%)',
-    image: './assets/universities/astana.jpg'
+    image: new URL('../assets/universities/astana.jpg', import.meta.url).href
   },
   {
     id: 'tsmu',
     name: 'Tbilisi State Medical University',
     city: 'Tbilisi, Georgia',
     country: 'Georgia',
-    flag: './assets/flags/ge.svg',
+    flag: FLAGS.ge,
     estYear: 1918,
     medium: 'ENGLISH',
     annualFee: '$6,000 / yr',
     duration: '6 Years',
     highlights: ['European Standard MD', 'USMLE/FMGE Aligned', 'NMC Listed'],
     bannerGradient: 'linear-gradient(135deg, #be123c 0%, #f43f5e 100%)',
-    image: './assets/universities/tsmu.jpg'
+    image: new URL('../assets/universities/tsmu.jpg', import.meta.url).href
   },
   {
     id: 'tashkent',
     name: 'Tashkent Medical Academy',
     city: 'Tashkent, Uzbekistan',
     country: 'Uzbekistan',
-    flag: './assets/flags/uz.svg',
+    flag: FLAGS.uz,
     estYear: 1920,
     medium: 'ENGLISH',
     annualFee: '$3,600 / yr',
     duration: '5+1 Years',
     highlights: ['Government University', 'Indian Hostel & Mess', 'NMC Compliant'],
     bannerGradient: 'linear-gradient(135deg, #047857 0%, #10b981 100%)',
-    image: './assets/universities/tashkent.jpg'
+    image: new URL('../assets/universities/tashkent.jpg', import.meta.url).href
   },
   {
     id: 'bpkihs',
     name: 'B.P. Koirala Institute of Health Sciences',
     city: 'Dharan, Nepal',
     country: 'Nepal',
-    flag: './assets/flags/np.svg',
+    flag: FLAGS.np,
     estYear: 1993,
     medium: 'ENGLISH',
     annualFee: '₹12L – ₹15L / yr',
     duration: '5.5 Years',
     highlights: ['Indian Curriculum Match', 'No Visa Required', 'Top FMGE Results'],
     bannerGradient: 'linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%)',
-    image: './assets/universities/bpkihs.jpg'
+    image: new URL('../assets/universities/bpkihs.jpg', import.meta.url).href
   }
 ];
 
